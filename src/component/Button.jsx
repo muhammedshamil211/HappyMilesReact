@@ -1,9 +1,9 @@
 import React from 'react'
 
-function Button({text}) {
+function Button({text,onClick}) {
   return (
     <div>
-        <button className='bg-[#ff5100] text-white px-6 py-1.5 rounded-3xl cursor-pointer'>{text}</button>
+        <button className='bg-[#ff5100] text-[0.8rem] md:text-[1rem] text-white px-3 py-0.5 md:px-6 md:py-1.5 rounded-3xl cursor-pointer hover:text-[#ff5100] hover:bg-orange-200' onClick={onClick}>{text}</button>
     </div>
   )
 }

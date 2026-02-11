@@ -1,26 +1,20 @@
 import React from 'react';
-import Nav from '../component/nav';
-
+import Landing from '../component/landing';
+import Place from '../component/Place';
+import Package from '../component/Package';
+import Footer from '../component/Footer';
+import { places } from '../assets/data';
 
 
 function Homepage() {
+    const random = Math.floor(Math.random() * places.length);
+    const packages = places[random];
     return (
-        <div className='bg-[url("landing.jpg")] relative bg-top m-3 h-[650px] rounded-3xl' >
-
-            {/* overlay leyer */}
-            <div className='absolute inset-0 bg-black/50 rounded-3xl '></div>
-
-            {/* Contents-- */}
-            <div className=' bg-transparen h-full p-5 flex flex-col justify-between'>
-                <Nav />
-                <div className='flex justify-between flex-col'>
-                    <div>
-                        <input type="text" placeholder='Enter your dream destination' className='bg-white p-5' />
-                    </div>
-                    <div><button>Explore</button></div>
-                </div>
-
-            </div>
+        <div className='m-2 md:m-4 lg:m-'>
+            <Landing />
+            <Place />
+            <Package placeHead={packages} />
+            <Footer />
         </div>
     )
 }

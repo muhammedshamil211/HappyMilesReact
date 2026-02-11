@@ -3,3 +3,7 @@
 * {
     font-family: 'Poppins', sans-serif;
 }
+
+.scroll-div{
+    scrollbar-width: none;
+}
