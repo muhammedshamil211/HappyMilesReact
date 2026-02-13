@@ -1,12 +1,12 @@
-import React from 'react'
+import React, { useContext } from 'react'
 import Nav from './nav'
-import Button from './Button'
 import { useState } from 'react'
 import { useNavigate } from "react-router-dom";
-import { places } from "../assets/data"
+import { PlaceContext } from '../context/PlaceContext';
 
 function Landing() {
 
+  const {placeList} = useContext(PlaceContext);
   const [search, setSearch] = useState('');
   const [result, setResult] = useState([]);
   const navigate = useNavigate();
@@ -20,7 +20,7 @@ function Landing() {
       return;
     }
 
-    const filterd = places.filter((place) => place.name.toLowerCase().includes(value.toLowerCase()));
+    const filterd = placeList.filter((place) => place.name.toLowerCase().includes(value.toLowerCase()));
 
     setResult(filterd);
   }

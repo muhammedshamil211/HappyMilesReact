@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from 'react'
+import { useNavigate } from 'react-router-dom';
 
 function Profile({ user, setUser, profileOpen, setProfileOpen }) {
 
+    const navigate = useNavigate()
     const [tempName,setTempName] = useState(user?.name || "");
     const [email,setEmail] = useState('');
 
@@ -94,7 +96,7 @@ function Profile({ user, setUser, profileOpen, setProfileOpen }) {
         <div>
             {profileOpen && user && (
                 <div className='absolute right-3 top-16 z-500'>
-                    <div className=" bg-white shadow-lg rounded-lg p-4 w-[85vw] max-w-[450px] relative">
+                    <div className="an-slide bg-white shadow-lg rounded-lg p-4 w-[85vw] max-w-[450px] relative">
 
                         <p className='absolute right-5 top-2 text-lg text-white rounded-full px-2 bg-red-600 cursor-pointer hover:bg-red-400'
                             onClick={() => setProfileOpen(false)}
@@ -122,15 +124,22 @@ function Profile({ user, setUser, profileOpen, setProfileOpen }) {
                             </div>
 
                             <button
-                                className="bg-blue-500 text-white w-full mt-1 py-2 rounded"
+                                className="bg-blue-500 text-white w-full mt-1 py-2 rounded cursor-pointer hover:scale-99"
                                 onClick={updateName}>
                                 Update Name
                             </button>
                         </div>
                         <hr />
+                        {user.role === 'admin' && (
+                            <button className='bg-orange-500 text-white w-full py-2 my-2 rounded
+                            cursor-pointer hover:scale-99'
+                            onClick={()=>navigate("/admin")}
+                            >Open Admin Page</button>
+                        )}
 
+                        <hr />
                         <p className='mb-0 mt-4 text-sm'>
-                            Delete your Account <span className='text-red-500 text-xs block md:inline'>it will permenently deleted account</span>
+                            Delete your Account <span className='text-red-500 text-xs block md:inline cursor-pointer hover:scale-99'>it will permenently deleted account</span>
                         </p>
                         <div
                             className='my-1 md:grid grid-cols-3 items-center gap-1 mt-0'
@@ -148,7 +157,7 @@ function Profile({ user, setUser, profileOpen, setProfileOpen }) {
                             </div>
 
                             <button
-                                className="bg-red-700 text-white w-full mt-1 py-2 rounded"
+                                className="bg-red-700 text-white w-full mt-1 py-2 rounded cursor-pointer hover:scale-99"
                                 onClick={handleDelete}>
                                 Delete Account
                             </button>
@@ -156,7 +165,7 @@ function Profile({ user, setUser, profileOpen, setProfileOpen }) {
 
                         <hr />
                         <button
-                            className="bg-red-500 text-white w-full mt-2 py-2 rounded"
+                            className="bg-red-500 text-white w-full mt-2 py-2 rounded cursor-pointer hover:scale-99"
                             onClick={() => {
                                 handleLogout();
                                 setProfileOpen(false);

@@ -1,27 +1,12 @@
-import React, { useEffect } from 'react'
+import React, { useContext } from 'react'
 import PlaceCard from './PlaceCard'
-import { useState } from 'react'
+import { PlaceContext } from '../context/PlaceContext'
 
 function Place() {
 
-    const [category, setCategory] = useState('international');
-    const [placeList, setPlaceList] = useState([]);
+    const {placeList,category,setCategory} = useContext(PlaceContext);
 
-    const handlePlace = async () => {
-        try {
-            const res = await fetch(`http://localhost:5000/api/places?category=${category}`);
-
-            const data = await res.json();
-            setPlaceList(data.places);
-        } catch (err) {
-            alert(err);
-        }
-
-    }
-
-    useEffect(() => {
-        handlePlace();
-    }, [category]);
+    
 
     return (
         <div className='p-5 md:p-12'>
@@ -42,7 +27,8 @@ function Place() {
                 {placeList.map(place => (
                     <PlaceCard
                         image={place.image}
-                        place={place.name}
+                        name={place.name}
+                        placeId={place._id}
                     />
                 ))}
             </div>

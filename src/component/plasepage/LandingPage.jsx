@@ -3,7 +3,7 @@ import Nav from '../nav'
 function LandingPage({ place }) {
     return (
         <div>
-            <div className=' relative md:h-[400px] h-[300px] rounded-3xl bg-no-repeat bg-cover bg-center m-2' style={{ backgroundImage: `url(${place.image})` }} >
+            <div className=' relative md:h-[400px] h-[300px] rounded-3xl bg-no-repeat bg-cover bg-center m-2' style={{ backgroundImage: `url(${place.coverImage})` }} >
 
                 {/* overlay leyer */}
                 <div className='absolute inset-0 bg-black/50 rounded-3xl '></div>

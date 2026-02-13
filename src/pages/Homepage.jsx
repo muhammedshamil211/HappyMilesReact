@@ -1,19 +1,22 @@
-import React from 'react';
+import React, { useContext } from 'react';
 import Landing from '../component/landing';
 import Place from '../component/Place';
 import Package from '../component/Package';
 import Footer from '../component/Footer';
-import { places } from '../assets/data';
+import { PlaceContext } from '../context/PlaceContext';
 
 
 function Homepage() {
-    const random = Math.floor(Math.random() * places.length);
-    const packages = places[random];
+    const {placeList} = useContext(PlaceContext);
+    // console.log(placeList)
+    const random = Math.floor(Math.random() * placeList.length);
+    const packages = placeList[random];
+    console.log(packages);
     return (
         <div className='m-2 md:m-4 lg:m-'>
             <Landing />
             <Place />
-            <Package placeHead={packages} />
+            <Package place={packages} />
             <Footer />
         </div>
     )

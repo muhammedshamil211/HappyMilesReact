@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
 import logo1 from "../assets/logo1.png";
 import Button from './Button';
 import { FaHome } from "react-icons/fa";
@@ -6,6 +6,8 @@ import Menu from './Menu';
 import Loginpage from '../pages/Loginpage';
 import SignUpPage from '../pages/signUpPage';
 import Profile from './Profile';
+import { LoginContext } from '../context/LoginContext';
+import { useNavigate } from 'react-router-dom';
 
 
 
@@ -13,8 +15,10 @@ import Profile from './Profile';
 
 function Nav() {
 
+    const navigate = useNavigate();
+    const {login,setLogin} = useContext(LoginContext);
     const [menu, setMenu] = useState('none');
-    const [login, setLogin] = useState(false);
+    // const [login, setLogin] = useState(false);
     const [signUp, setSignUp] = useState(false);
     const [user, setUser] = useState(null);
     const [profileOpen, setProfileOpen] = useState(false);
@@ -37,7 +41,7 @@ function Nav() {
                     <img src={logo1} className='w-35 md:w-45' alt="companyLogo" />
 
                     <ul className='items-center gap-5 hidden md:flex'>
-                        <li className='flex items-center text-white gap-1'  ><FaHome />Home</li>
+                        <li className='flex items-center text-white gap-1 cursor-pointer' onClick={()=>navigate("/")} ><FaHome />Home</li>
 
                         {!user ? (
                             <Button text='Login' onClick={() => setLogin(true)} />

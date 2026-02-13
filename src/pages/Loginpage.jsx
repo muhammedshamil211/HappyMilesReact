@@ -69,7 +69,7 @@ function Loginpage({ login, setLogin, setSignUp, setUser }) {
     return (
         <>
             <div className='bg-gray-950/50 fixed top-0 left-0 w-full h-full  items-center justify-center z-100 flex' onDoubleClick={() => setLogin(false)}>
-                <div className='bg-white  w-[90%] max-w-[450px] rounded-xl shadow-2xs flex flex-col items-center py-5 px-2 gap-3 md:gap-5 relative' onDoubleClick={(e) => e.stopPropagation()}>
+                <div className='popup bg-white  w-[90%] max-w-[450px] rounded-xl shadow-2xs flex flex-col items-center py-5 px-2 gap-3 md:gap-5 relative' onDoubleClick={(e) => e.stopPropagation()}>
                     <p className='absolute right-5 top-2 cursor-pointer text-red-600' onClick={() => setLogin(false)}>X</p>
                     <p className='text-[1.8rem]'>Login</p>
                     <input type="text" placeholder='Enter your email' className='bg-gray-100 w-[90%] py-3 px-2 rounded-xl text-sm'
